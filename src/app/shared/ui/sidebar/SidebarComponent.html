@@ -1,0 +1,28 @@
+ <aside class="min-h-dvh border-r border-zinc-800 bg-zinc-950/60 p-4">
+      <div class="flex items-center gap-3 px-2 py-3">
+        <div class="size-9 grid place-items-center rounded-xl bg-white text-zinc-900 font-bold">
+          A
+        </div>
+        <div>
+          <div class="text-sm font-semibold">Admin Dashboard</div>
+          <div class="text-xs text-zinc-400">Angular 21 • Signals</div>
+        </div>
+      </div>
+
+      <nav class="mt-6 space-y-1">
+        @for (item of visibleNav(); track item.to) {
+          <a
+            [routerLink]="item.to"
+            routerLinkActive="bg-zinc-900 text-white"
+            [routerLinkActiveOptions]="{ exact: item.to === '/' }"
+            class="block rounded-xl px-3 py-2 text-sm text-zinc-300 hover:bg-zinc-900/70 hover:text-white transition"
+          >
+            {{ item.label }}
+          </a>
+        }
+      </nav>
+
+      <div class="mt-8 px-2 text-xs text-zinc-500">
+        API: dummyjson.com
+      </div>
+    </aside>

@@ -1,0 +1,50 @@
+ <div class="min-h-dvh grid place-items-center bg-zinc-950 text-zinc-100 p-6">
+      <div class="w-full max-w-md rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6">
+        <h1 class="text-xl font-semibold">Iniciar sesión</h1>
+        <p class="text-sm text-zinc-400 mt-1">Admin Dashboard (DummyJSON)</p>
+
+        <form class="mt-6 space-y-4" [formGroup]="form" (ngSubmit)="onSubmit()">
+          <div>
+            <label class="text-sm text-zinc-300">Usuario</label>
+            <input
+              class="mt-1 w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 outline-none focus:border-zinc-600"
+              formControlName="username"
+              placeholder="kminchelle"
+            />
+            @if (form.controls.username.touched && form.controls.username.invalid) {
+              <p class="text-xs text-red-300 mt-1">Requerido</p>
+            }
+          </div>
+
+          <div>
+            <label class="text-sm text-zinc-300">Password</label>
+            <input
+              type="password"
+              class="mt-1 w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 outline-none focus:border-zinc-600"
+              formControlName="password"
+              placeholder="0lelplR"
+            />
+            @if (form.controls.password.touched && form.controls.password.invalid) {
+              <p class="text-xs text-red-300 mt-1">Requerido</p>
+            }
+          </div>
+
+          @if (error()) {
+            <div class="rounded-xl border border-red-900/40 bg-red-900/20 p-3 text-sm text-red-200">
+              {{ error() }}
+            </div>
+          }
+
+          <button
+            class="w-full rounded-xl bg-white text-zinc-900 font-medium py-2 disabled:opacity-60"
+            [disabled]="form.invalid || isChecking()"
+          >
+            {{ isChecking() ? 'Ingresando...' : 'Entrar' }}
+          </button>
+
+          <div class="text-xs text-zinc-400 mt-3">
+            Demo: <span class="text-zinc-200">kminchelle</span> / <span class="text-zinc-200">0lelplR</span>
+          </div>
+        </form>
+      </div>
+    </div>
