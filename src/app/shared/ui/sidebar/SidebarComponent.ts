@@ -1,5 +1,5 @@
-import { Component, computed, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, computed, inject, input, output } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthStore } from '../../../core/auth/auth.store';
 
 type NavItem = { label: string; to: string; roles?: Array<'admin' | 'user'> };
@@ -9,10 +9,13 @@ type NavItem = { label: string; to: string; roles?: Array<'admin' | 'user'> };
   standalone: true,
   imports: [RouterLink, RouterLinkActive],
   templateUrl: './SidebarComponent.html',
-
 })
 export class SidebarComponent {
   private auth = inject(AuthStore);
+  private router = inject(Router);
+
+  opened = input<boolean>(false);
+  close = output<void>();
 
   private nav: NavItem[] = [
     { label: 'Dashboard', to: '/' },
@@ -25,4 +28,9 @@ export class SidebarComponent {
     const role = this.auth.role();
     return this.nav.filter(i => !i.roles || i.roles.includes(role));
   });
+
+  onNavigate() {
+    // Cierra drawer en mobile al navegar
+    this.close.emit();
+  }
 }

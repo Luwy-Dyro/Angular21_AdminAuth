@@ -13,12 +13,20 @@ export class ApiClient {
         ? new HttpParams ({ fromObject: Object.fromEntries( Object.entries(params).map(([key, value]) => [key, String(value)]))})
         : undefined;
 
-        return this.http.get<T>(`$(API.baseURL)${path}`, { params: httpParams });
+        return this.http.get<T>(`${API.baseUrl}${path}`, { params: httpParams });
     }
 
 
     post<T>(path: string, body: unknown) {
-        return this.http.post<T>(`${API.baseURL}${path}`, body);
+        return this.http.post<T>(`${API.baseUrl}${path}`, body);
     }
     
+    put<T>(path: string, body: unknown) {
+  return this.http.put<T>(`${API.baseUrl}${path}`, body);
+}
+
+delete<T>(path: string) {
+  return this.http.delete<T>(`${API.baseUrl}${path}`);
+}
+
 }

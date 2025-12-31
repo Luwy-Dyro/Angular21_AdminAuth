@@ -7,12 +7,25 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const token = store.token();
 
   // No agregamos token a rutas públicas del auth si quieres (opcional)
-  const isAuthRoute = req.url.includes('/auth/login');
-  if (!token || isAuthRoute) return next(req);
+  // const isAuthRoute = req.url.includes('/auth/login');
+  // if (!token || isAuthRoute) return next(req);
 
-  const authReq = req.clone({
-    setHeaders: { Authorization: `Bearer ${token}` },
-  });
+  if (!token) return next(req);
+  const url = req.url;
+  const isMe = url.includes('/auth/me');
+  const isLogin = url.includes('/auth/login');
 
-  return next(authReq);
+  if (!isMe || isLogin) return next(req);
+
+  return next(
+  req.clone({
+      setHeaders: { Authorization: `Bearer ${token}` },
+    })
+  );
+
+  // const authReq = req.clone({
+  //   setHeaders: { Authorization: `Bearer ${token}` },
+  // });
+
+  // return next(authReq);
 };

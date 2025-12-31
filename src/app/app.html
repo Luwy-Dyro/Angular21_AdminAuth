@@ -1,12 +1,21 @@
-<div class="min-h-dvh bg-zinc-950 text-zinc-100">
-  <div class="grid" [ngClass]="showSidebar ? 'grid-cols-1 lg:grid-cols-[280px_1fr]' : 'grid-cols-1'">
-        <!-- <app-sidebar /> -->
+ <div class="min-h-dvh bg-zinc-950 text-zinc-100">
+      @if (showShell()) {
+        <div class="md:grid md:grid-cols-[280px_1fr]">
+          <!-- Sidebar: drawer on mobile, fixed on desktop -->
+          <app-sidebar
+            [opened]="sidebarOpen()"
+            (close)="sidebarOpen.set(false)"
+          />
 
-        <div class="min-h-dvh">
-          <!-- <app-topbar /> -->
-          <main class="p-6 mx-auto w-full max-w-6xl flex justify-center">
-            <router-outlet />
-          </main>
+          <!-- Content -->
+          <div class="min-h-dvh md:ml-0">
+            <app-topbar (toggleSidebar)="toggleSidebar()" />
+            <main class="p-4 md:p-6 md:pt-6 pt-4 md:pl-6">
+              <router-outlet />
+            </main>
+          </div>
         </div>
-      </div>
+      } @else {
+        <router-outlet />
+      }
     </div>

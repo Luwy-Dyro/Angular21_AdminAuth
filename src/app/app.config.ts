@@ -6,6 +6,8 @@ import { provideHttpClient, withInterceptors } from '@angular/common/http';
 
 
 import { authInterceptor } from './core/auth/auth.interceptor';
+import { cacheInterceptor } from './core/cache/cache.interceptor';
+import { errorInterceptor } from './core/http/error.interceptor';
 
 
 export const appConfig: ApplicationConfig = {
@@ -14,6 +16,6 @@ export const appConfig: ApplicationConfig = {
     provideZonelessChangeDetection(),
     
     provideRouter(routes, withComponentInputBinding()),
-    provideHttpClient(withInterceptors([ authInterceptor]))
+    provideHttpClient(withInterceptors([cacheInterceptor, authInterceptor, errorInterceptor]))
   ]
 };

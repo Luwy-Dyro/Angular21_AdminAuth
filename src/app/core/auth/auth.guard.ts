@@ -8,6 +8,9 @@ export const authGuard: CanActivateFn = (route, state) => {
 
   if (auth.isAuthed()) return true;
 
+  // const hasToken = !!auth.token();
+  // if (auth.status() === 'checking' && hasToken) return true;
+
   return router.createUrlTree(['/auth/login'], {
     queryParams: { redirectTo: state.url },
   });

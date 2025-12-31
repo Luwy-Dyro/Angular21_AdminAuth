@@ -1,0 +1,137 @@
+ <div class="space-y-4">
+      <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between fade-up">
+        <div>
+          <h2 class="text-lg font-semibold">Products</h2>
+          <p class="text-sm text-zinc-400">Search + Category filter + Pagination</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            class="w-64 rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-sm outline-none focus:border-zinc-600"
+            [value]="q()"
+            (input)="onSearch(($any($event.target).value))"
+            placeholder="Buscar producto..."
+          />
+
+          <select
+            class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-sm outline-none focus:border-zinc-600"
+            [value]="category()"
+            (change)="setCategory($any($event.target).value)"
+          >
+            <option value="">Todas las categorías</option>
+            @for (c of categories(); track c) {
+              <option [value]="c">{{ c }}</option>
+            }
+          </select>
+
+          <select
+            class="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2 text-sm outline-none focus:border-zinc-600"
+            [value]="limit()"
+            (change)="setLimit(+$any($event.target).value)"
+          >
+            @for (n of [6,12,24,48]; track n) {
+              <option [value]="n">{{ n }}/page</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <!-- @if (loading()) {
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-4 text-sm text-zinc-300">
+          Cargando...
+        </div>
+      } -->
+
+      @if (loading()) {
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    @for (i of [1,2,3,4,5,6,7,8]; track i) {
+      <div class="rounded-2xl border border-zinc-800 bg-zinc-900/25 overflow-hidden">
+        <div class="aspect-[16/10] bg-zinc-950 p-3">
+          <app-skeleton [w]="260" [h]="120" />
+        </div>
+        <div class="p-4 space-y-3">
+          <app-skeleton [w]="220" [h]="16" />
+          <app-skeleton [w]="160" [h]="14" />
+          <div class="flex justify-between">
+            <app-skeleton [w]="80" [h]="14" />
+            <app-skeleton [w]="80" [h]="14" />
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+}
+
+
+
+      @if (error()) {
+        <div class="rounded-2xl border border-red-900/40 bg-red-900/20 p-4 text-sm text-red-200">
+          {{ error() }}
+        </div>
+      }
+
+      @if (!loading() && !error() && items().length === 0) {
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/30 p-4 text-sm text-zinc-300">
+          No hay resultados.
+        </div>
+      }
+
+      @if (!loading() && !error() && items().length > 0) {
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          @for (p of items(); track p.id) {
+            <article class="rounded-2xl border border-zinc-800 bg-zinc-900/25 overflow-hidden hover:bg-zinc-900/40 transition cursor-pointer" [routerLink]="['/products', p.id]" >
+              <div class="aspect-16/10 bg-zinc-950">
+                @if (p.thumbnail) {
+                  <img [src]="p.thumbnail" alt="thumb" class="h-full w-full object-cover" />
+                } @else {
+                  <div class="h-full w-full grid place-items-center text-zinc-500 text-sm">No image</div>
+                }
+              </div>
+
+              <div class="p-4 space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-medium leading-snug line-clamp-2">{{ p.title }}</h3>
+                  <div class="text-sm font-semibold text-white whitespace-nowrap">
+                    ${{ p.price }}
+                  </div>
+                </div>
+
+                <div class="text-xs text-zinc-400">
+                  {{ p.category }} @if (p.brand) { • {{ p.brand }} }
+                </div>
+
+                <div class="flex items-center justify-between text-xs text-zinc-400">
+                  <div>Stock: <span class="text-zinc-200">{{ p.stock ?? '-' }}</span></div>
+                  <div>Rating: <span class="text-zinc-200">{{ p.rating ?? '-' }}</span></div>
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <div class="text-xs text-zinc-400">
+            Total: <span class="text-zinc-200">{{ total() }}</span> •
+            Página: <span class="text-zinc-200">{{ page() }}</span>/<span class="text-zinc-200">{{ totalPages() }}</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              class="rounded-xl border border-zinc-700 px-3 py-2 text-xs text-zinc-200 hover:bg-zinc-900 transition disabled:opacity-40"
+              [disabled]="page() === 1"
+              (click)="prev()"
+            >
+              Prev
+            </button>
+
+            <button
+              class="rounded-xl border border-zinc-700 px-3 py-2 text-xs text-zinc-200 hover:bg-zinc-900 transition disabled:opacity-40"
+              [disabled]="page() >= totalPages()"
+              (click)="next()"
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      }
+    </div>
